@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RodTech — Servicios Informáticos y Desarrollo Web</title>
+  <meta name="description" content="RodTech — Mantenimiento de PC, Diseño y Desarrollo Web. Contacto vía WhatsApp y formulario de consulta." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7fafc;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#007bff;
+      --glass: rgba(255,255,255,0.6);
+      --radius:14px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a;line-height:1.5}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;background:linear-gradient(180deg,rgba(255,255,255,0.6),transparent);backdrop-filter: blur(6px);position:sticky;top:0;z-index:40}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{font-weight:700;font-size:20px;color:var(--accent);letter-spacing:0.6px}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .cta{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+
+    /* Hero */
+    .hero{max-width:1100px;margin:36px auto;padding:36px;border-radius:16px;background:linear-gradient(180deg,#ffffff,#fbfdff);display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center}
+    .hero h1{margin:0;font-size:28px}
+    .hero p{color:var(--muted);margin-top:8px}
+    .hero .actions{margin-top:18px;display:flex;gap:12px}
+
+    /* Services */
+    .services-wrap{max-width:1100px;margin:28px auto;padding:0 18px}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.04);border:1px solid rgba(15,23,42,0.04)}
+    .card h3{margin:0 0 8px 0}
+    .card p{color:var(--muted);margin:0 0 12px 0}
+    .card .more{display:block;color:var(--accent);cursor:pointer;font-weight:700;text-decoration:none}
+    .card .details{margin-top:12px;color:var(--muted);display:none}
+
+    /* About */
+    .about{max-width:900px;margin:28px auto;padding:18px;text-align:left}
+    .about p{color:var(--muted)}
+
+    /* Contact */
+    .contact{max-width:900px;margin:28px auto;padding:18px;display:grid;grid-template-columns:1fr 360px;gap:18px}
+    form{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.04)}
+    form label{display:block;font-weight:600;margin-top:12px}
+    input,textarea{width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #e6e9ef}
+    textarea{min-height:120px}
+    .whats{background:linear-gradient(90deg,var(--accent),#0056d6);color:white;padding:14px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+
+    /* Footer */
+    footer{max-width:1100px;margin:30px auto;padding:20px;text-align:center;color:var(--muted)}
+
+    /* Mobile */
+    .mobile-menu{display:none}
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .services-grid{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      nav{display:none}
+      .mobile-menu{display:block}
+      header{padding:14px}
+    }
+
+    /* tiny helpers */
+    .muted{color:var(--muted)}
+    .center{display:flex;align-items:center;gap:12px}
+    .small{font-size:13px}
+    button{cursor:pointer}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">RodTech</div>
+      <div class="small muted">Soporte & Desarrollo</div>
+    </div>
+    <nav aria-label="menu">
+      <a href="#services">Servicios</a>
+      <a href="#about">Sobre</a>
+      <a href="#contact">Contacto</a>
+      <a class="cta" id="whatsTop" href="#">Chatear</a>
+    </nav>
+    <button class="mobile-menu" id="mobileToggle">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Soluciones informáticas y desarrollo web a tu medida.</h1>
+        <p>Soporte técnico, mantenimiento de equipos, diseño y desarrollo web profesional. Rápido, claro y sin vueltas.</p>
+        <div class="actions">
+          <a id="whatsHero" class="whats" href="#">💬 Chateá por WhatsApp</a>
+          <a class="cta" href="#services">Ver servicios</a>
+        </div>
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">¿Necesitás una cotización express? Escribime por WhatsApp y te devuelvo respuesta hoy mismo.</div>
+      </div>
+      <div style="text-align:center">
+        <div style="background:linear-gradient(180deg,rgba(0,123,255,0.06),transparent);padding:22px;border-radius:12px"> 
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160'><rect rx='12' width='100%' height='100%' fill='%23ffffff' stroke='%23e6e9ef' /></svg>" alt="mock" style="max-width:100%;border-radius:8px;">
+        </div>
+        <div class="muted small" style="margin-top:10px">Ejemplo: diagnóstico remoto, instalación de sistema y optimización.</div>
+      </div>
+    </section>
+
+    <section id="services" class="services-wrap">
+      <h2 style="max-width:1100px;margin:0 auto;padding:0 18px">Servicios</h2>
+      <div class="services-grid" style="margin-top:18px">
+        <article class="card" data-service="mantenimiento">
+          <h3>💻 Mantenimiento de PC y Notebooks</h3>
+          <p>Optimización, formateos, instalación de Windows/Linux, diagnósticos y armado.</p>
+          <a class="more" data-toggle="mantenimiento">Ver más ↓</a>
+          <div class="details" id="mantenimiento">
+            <ul>
+              <li>Limpieza de software y malware</li>
+              <li>Instalación/actualización de SO</li>
+              <li>Optimización de rendimiento</li>
+              <li>Armado de equipos y upgrades</li>
+              <li>Instalación de software y controladores</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card" data-service="diseno">
+          <h3>🌐 Diseño Web / Programación</h3>
+          <p>Landing pages, portfolios, tiendas online y páginas responsive.</p>
+          <a class="more" data-toggle="diseno">Ver más ↓</a>
+          <div class="details" id="diseno">
+            <ul>
+              <li>Diseño responsive y UX básico</li>
+              <li>Landing pages y portfolios</li>
+              <li>Tienda online básica (integración)</li>
+              <li>Optimización móvil y SEO técnico</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card" data-service="dev">
+          <h3>⚙️ Desarrollo Web Profesional</h3>
+          <p>APIs, paneles administrativos, dashboards y proyectos a medida.</p>
+          <a class="more" data-toggle="dev">Ver más ↓</a>
+          <div class="details" id="dev">
+            <ul>
+              <li>APIs y conectores</li>
+              <li>Paneles admin y dashboards</li>
+              <li>Automatizaciones e integraciones</li>
+              <li>Proyectos empresariales a medida</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>Sobre RodTech</h2>
+      <p>RodTech ofrece soluciones técnicas y digitales pensadas para empresas y usuarios particulares que buscan resultados claros y duraderos. Atención personalizada, tiempos de respuesta rápidos y trabajo prolijo.</p>
+    </section>
+          <a id="whatsForm" class="whats" href="#">💬 WhatsApp</a>
+        </div>
+        <p id="formMsg" class="small muted" style="margin-top:8px"></p>
+      </form>
+
+      <div style="align-self:start">
+        <div class="card">
+          <h4>Contacto rápido</h4>
+          <p class="muted small">Tel / WhatsApp</p>
+          <p style="margin:6px 0 12px 0;font-weight:700">+54 9 11 2408 7532</p>
+          <p class="muted small">Email</p>
+          <p style="margin:6px 0 12px 0">rodivromero@gmail.com</p>
+          <p class="muted small">Horarios</p>
+          <p style="margin:6px 0 0 0">Lun - Vie 9:00 - 18:00</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>© 2025 RodTech — Todos los derechos reservados</div>
+  </footer>
+
+  <script>
+    const WHATS_NUMBER = '541124087532';
+    const whatsText = encodeURIComponent('Hola RodTech! Quisiera consultar por un servicio.');
+    const whatsUrl = (num) => `https://wa.me/${num}?text=${whatsText}`;
+
+    // Assign WhatsApp links
+    document.getElementById('whatsHero').href = whatsUrl(WHATS_NUMBER);
+    document.getElementById('whatsTop').href = whatsUrl(WHATS_NUMBER);
+    document.getElementById('whatsForm').href = whatsUrl(WHATS_NUMBER);
+
+    // Toggle service details
+    document.querySelectorAll('.more').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        const id = e.target.dataset.toggle;
+        const el = document.getElementById(id);
+        if(!el) return;
+        const isOpen = el.style.display === 'block';
+        el.style.display = isOpen ? 'none' : 'block';
+        e.target.textContent = isOpen ? 'Ver más ↓' : 'Cerrar ↑';
+      })
+    })
+
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    mobileToggle.addEventListener('click', ()=>{
+      const nav = document.querySelector('nav');
+      if(nav.style.display === 'flex') nav.style.display = '';
+      else nav.style.display = 'flex';
+    })
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if(!target) return;
+        target.scrollIntoView({behavior:'smooth',block:'start'});
+      })
+    })
+  </script>
+</body>
+</html>
